@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brainstorm Blitz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0d0f1a;
+            color: #f1f1f1;
+            text-align: center;
+            padding: 30px;
+            
+        }
+
+    body::before {
+      content: "";
+      background-image: url(BB_Background.png);
+      background-repeat: no-repeat;
+      background-size: contain;
+      opacity: 0.09;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 800px;
+      height: 800px;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+        .logo {
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #FFD700;
+            font-size: 2.5rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #9dc3ff;
+            margin-bottom: 40px;
+        }
+
+        .quiz-container {
+            max-width: 650px;
+            margin: auto;
+            background: #1a1d2d;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+        }
+
+        .question {
+            margin: 20px 0;
+            padding: 15px;
+            border-bottom: 1px solid #333;
+            font-size: 30px;
+        }
+
+        .answer {
+            display: none;
+            margin-top: 10px;
+            color: #00ff99;
+            font-weight: bold;
+            line-height: 1.4em;
+            font-size: 25px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #FFD700;
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ffb700;
+        }
+
+        .meta {
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            padding: 20px;
+            background: #25283d;
+            margin-top: 20px;
+            display: none; /* hidden at first */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo">
+        <h1>🧠 Brainstorm Blitz ⚡</h1>
+        <p class="tagline">Fuel Your Mind. Face the Storm.</p>
+    </div>
+
+    <div class="quiz-container">
+
+        <!-- Question 1 -->
+        <div class="question">
+            <p>1️⃣ Which company owns WhatsApp? </p>
+            <button onclick="revealAnswer('a1')">Reveal Answer</button>
+            <div id="a1" class="answer">META (Facebook)</div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question">
+            <p>2️⃣ Which company owns YouTube? </p>
+            <button onclick="revealAnswer('a2')">Reveal Answer</button>
+            <div id="a2" class="answer">Google</div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question">
+            <p>3️⃣ Which company owns LinkedIn? </p>
+            <button onclick="revealAnswer('a3')">Reveal Answer</button>
+            <div id="a3" class="answer">Microsoft</div>
+        </div>
+
+        <!-- Button to show Meta Question -->
+        <button onclick="showMeta()">Reveal Meta Question</button>
+
+        <!-- Meta Question -->
+        <div id="metaQ" class="question meta">
+            <p>4️⃣ Meta Question: These apps are all examples of what?</p>
+            <button onclick="revealAnswer('a4')">Reveal Answer</button>
+            <div id="a4" class="answer" >
+                Social Media Platforms
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function revealAnswer(id) {
+            let ans = document.getElementById(id);
+            ans.style.display = (ans.style.display === "block") ? "none" : "block";
+        }
+
+        function showMeta() {
+            document.getElementById("metaQ").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>

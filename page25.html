@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brainstorm Blitz - Side by Side Images</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0d0f1a;
+            color: #f1f1f1;
+            margin: 0;
+            padding: 30px;
+            text-align: center;
+        }
+
+        body::before {
+            content: "";
+            background-image: url('BB_Background.png');
+            background-repeat: no-repeat;
+            background-size: contain;
+            opacity: 0.08;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 800px;
+            height: 800px;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .logo {
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #FFD700;
+            font-size: 3rem;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: #9dc3ff;
+        }
+
+        .quiz-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Flex container for images side by side */
+        .image-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .image-card {
+            background: #1a1d2d;
+            border: 2px solid #FFD700;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            flex: 1 1 30%; /* each card takes ~30% of row, grows/shrinks */
+            max-width: 350px; /* limits maximum width */
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 300px; /* fixed height for uniformity */
+            object-fit: contain; /* ensures image fits inside box */
+            display: block;
+            background: #111327;
+        }
+
+        .meta {
+            border: 2px solid #FFD700;
+            border-radius: 15px;
+            padding: 30px;
+            background: #25283d;
+            margin-top: 20px;
+            font-size: 1.4rem;
+        }
+
+        .answer {
+            display: none;
+            margin-top: 15px;
+            color: #00ff99;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #FFD700;
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ffb700;
+        }
+
+        @media (max-width: 992px) {
+            .image-card img {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .image-card {
+                flex: 1 1 45%; /* two per row on tablets */
+            }
+            .image-card img {
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .image-card {
+                flex: 1 1 100%; /* one per row on mobile */
+            }
+            .image-card img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo">
+        <h1>🧠 Brainstorm Blitz ⚡</h1>
+        <p class="tagline">Spot the Pattern!</p>
+    </div>
+
+    <div class="quiz-container">
+
+        <!-- Images in one row -->
+        <div class="image-row">
+            <div class="image-card">
+                <img src="25One.jpg" alt="Image 1">
+            </div>
+            <div class="image-card">
+                <img src="25Two.jpg" alt="Image 2">
+            </div>
+            <div class="image-card">
+                <img src="25Three.jpg" alt="Image 3">
+            </div>
+        </div>
+
+        <!-- Meta Question -->
+        <div class="meta">
+            <p>These clues together point to which famous Indian rice delicacy?</p>
+            <button onclick="revealAnswer('a1')">Reveal Answer</button>
+            <div id="a1" class="answer">Hyderabadi Biryani </div>
+        </div>
+
+    </div>
+
+    <script>
+        function revealAnswer(id) {
+            const ans = document.getElementById(id);
+            ans.style.display = (ans.style.display === "block") ? "none" : "block";
+        }
+    </script>
+
+</body>
+</html>
